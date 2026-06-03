@@ -58,17 +58,15 @@ AI 会自动构造请求并返回结果，无需手动填写完整 URL 和认证
 | `API_BASE_URL` | 否 | 接口基础地址。配置后 `url` 参数可传相对路径（如 `/v1/users`），服务会自动拼接为完整 URL |
 | `API_DEFAULT_HEADERS` | 否 | JSON 字符串格式的默认请求头。每次请求自动带上，调用时传的 `headers` 可覆盖同名 Header |
 
-**`API_DEFAULT_HEADERS` 示例：**
+**`API_DEFAULT_HEADERS` 配置格式：**
+
+环境变量必须是 **JSON 字符串**，不能是 JSON 对象。在 MCP 配置中的写法：
 
 ```json
-{
-  "Authorization": "eyJhbGciOiJIUzI1NiIs...",
-  "X-Tenant-Id": "my-tenant",
-  "Accept-Language": "zh-CN"
-}
+"API_DEFAULT_HEADERS": "{\"Authorization\": \"your-token\", \"X-Tenant-Id\": \"my-tenant\"}"
 ```
 
-> 注意：在 MCP 配置中，`API_DEFAULT_HEADERS` 的值需要转义为 JSON 字符串。
+> 注意：值是一个转义后的字符串，不是对象。写成对象格式会导致启动报错。
 
 ## 工具参数
 

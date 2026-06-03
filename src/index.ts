@@ -11,7 +11,7 @@ const DEFAULT_HEADERS: Record<string, string> = (() => {
   try {
     return JSON.parse(raw) as Record<string, string>;
   } catch {
-    console.error("[mcp-api-caller] API_DEFAULT_HEADERS 解析失败，忽略该配置");
+    console.error("[mcp-api-caller] API_DEFAULT_HEADERS 解析失败，请配置为 JSON 字符串");
     return {};
   }
 })();
